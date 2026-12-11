@@ -139,7 +139,7 @@ h4{margin:20px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
   <div id="mid"><div id="pill"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>Search</div><div id="dots"></div></div>
   <div id="dockwrap"><div id="dock"></div></div>
   <div id="top">
-    <div><button class="pill" data-top="add" aria-label="Add apps">+</button><button class="pill" data-top="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button><button class="pill" data-top="scenes">Scenes</button></div>
+    <div><button class="pill" data-top="add" aria-label="Add apps">+</button><button class="pill" data-top="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button><button class="pill" data-top="scenes">Scenes</button><button class="pill" data-top="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4Zm11-5h5v5h-2V6h-3V4ZM4 15h2v3h3v2H4v-5Zm14 0h2v5h-5v-2h3v-3Z"/></svg></button></div>
     <button class="pill" data-top="done">Done</button>
   </div>
 </div>
@@ -398,13 +398,25 @@ function edgeCheck(x,y){
 screen.addEventListener('click',e=>{
  if(justEntered){justEntered=false;return}
  const tb=e.target.closest('[data-top]');
- if(tb){const k=tb.dataset.top;if(k==='add')openAdd();else if(k==='settings')openSettings();else if(k==='scenes')openScenes();else{edit=false;normalize(true);save();render()}return}
+ if(tb){const k=tb.dataset.top;if(k==='add')openAdd();else if(k==='settings')openSettings();else if(k==='scenes')openScenes();else if(k==='fs')toggleFS();else{edit=false;normalize(true);save();render()}return}
  const d=e.target.closest('.del');
  if(d&&edit){removeApp(d.closest('.app').dataset.id);return}
  const a=e.target.closest('.app');
  if(!edit&&a&&S.apps[a.dataset.id]&&S.apps[a.dataset.id].folder){openFolder(a.dataset.id);return}
  if(edit&&!a){edit=false;normalize(true);save();render()}
 });
+
+/* ---- full screen ---- */
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+function fsHelp(){toast(isStandalone()?'Already full screen — opened from the home screen icon.':'This browser can’t go full screen from a button (iPhone Safari can’t). Tap Share → Add to Home Screen, then open it from that icon.')}
+function toggleFS(){
+ const d=document,el=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+ const req=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(!req){fsHelp();return}
+ try{const pr=req.call(el,{navigationUI:'hide'});if(pr&&pr.then)pr.then(fsOn,fsHelp);else setTimeout(()=>{if(d.fullscreenElement||d.webkitFullscreenElement)fsOn();else fsHelp()},300)}catch(e){fsHelp()}
+}
+function fsOn(){edit=false;closeSheet();normalize(true);save();render();toast('Full screen — long-press to edit, or use the full-screen button to exit')}
 
 /* ---- App Store lookup ---- */
 let jn=0,lastErr='';
@@ -599,6 +611,7 @@ function openSettings(){
  <div class="btns"><button class="btn gray" data-act="copy">Copy layout</button><button class="btn gray" data-act="import">Load pasted layout</button></div>
  <textarea id="io" placeholder="Paste a copied layout here, then tap Load"></textarea>
  <h4>Start over</h4>
+ <h4>Display</h4><div class="btns"><button class="btn gray" data-act="fs">Full screen on / off</button></div>
  <div class="btns"><button class="btn gray" data-act="resetlook">Reset style settings</button><button class="btn red" data-act="clear">Remove all apps</button></div>
  <p class="note" style="margin-top:14px">For full-screen photos: open this page in Safari, tap Share → Add to Home Screen, then open it from that icon. On Android, use Chrome’s menu → Add to Home screen. Your layout is saved on this phone only; use Scenes or Copy layout to keep setups.</p>`);
  $('#wup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.wallImg=await shrink(f,1600,false,'image/jpeg',.85);save();render();openSettings()}catch(_){toast('Couldn’t read that image')}};
@@ -613,6 +626,7 @@ sheetEl.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const act=b.dataset.act;
  if(act==='close')closeSheet();
+ else if(act==='fs')toggleFS();
  else if(act==='tab'){addTab=b.dataset.t;openAdd()}
  else if(act==='group')addGroup(+b.dataset.g,b);
  else if(act==='custom'){
