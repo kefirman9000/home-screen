@@ -28,18 +28,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-appl
 .slot{border-radius:var(--r);justify-self:center;width:var(--ic);height:var(--ic)}
 .edit.guides .slot{outline:1.5px dashed rgba(255,255,255,.35);outline-offset:-1px}
 .slot.hot{background:rgba(255,255,255,.25)}
+.welcome{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(320px,86vw);padding:22px 18px 18px;border-radius:28px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);color:#fff;text-align:center;display:flex;flex-direction:column;gap:9px;z-index:4}
+.welcome b{font-size:19px;margin-bottom:2px}
+.welcome button{border:0;border-radius:14px;padding:13px;font:600 16px -apple-system,system-ui,sans-serif;background:#fff;color:#111;cursor:pointer}
+.welcome button.sec{background:rgba(255,255,255,.22);color:#fff}
+.welcome small{font-size:12.5px;opacity:.85;line-height:1.4;margin-top:4px}
+.newpg{position:absolute;inset:40% 30px auto;text-align:center;color:#fff;font-size:15px;opacity:.75;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
 .empty{position:absolute;left:24px;right:24px;top:40%;text-align:center;color:#fff;font-size:15px;line-height:1.4;text-shadow:0 1px 4px rgba(0,0,0,.5);opacity:.85}
 
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;touch-action:manipulation}
 .ic{width:var(--ic);height:var(--ic);border-radius:var(--r);position:relative;background:linear-gradient(#a1a1a6,#636366);display:grid;place-items:center;color:#fff;font-weight:600;font-size:calc(var(--ic)*.42);transition:transform .15s}
-.ic img{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r);object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ic.hasimg{background:none}.ic.hasimg>span{visibility:hidden}
+.art{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(#fff,#000);isolation:isolate}
+.art img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;display:block}
 .shadow .ic{box-shadow:0 3px 8px rgba(0,0,0,.28)}
 .tint .ic img,.tint .mini img{filter:grayscale(1) brightness(1.08) contrast(1.05)}
 .tint .ic:not(.fold)::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:var(--tint);mix-blend-mode:multiply;pointer-events:none}
 .gray .ic img,.gray .mini img{filter:grayscale(1)}
 .ic.fold{background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
 .mini{position:absolute;inset:calc(var(--ic)*.12);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(var(--ic)*.2);gap:calc(var(--ic)*.06);align-content:start}
-.mini img{position:static;width:100%;height:100%;border-radius:22%;object-fit:cover}
+.mini img{position:static;width:100%;height:100%;border-radius:22%;object-fit:cover;clip-path:inset(4% round 22%)}
 .mini i{background:rgba(255,255,255,.35);border-radius:22%}
 .lb{color:var(--lbc);font-family:var(--font);font-size:var(--lbs);font-weight:var(--lbw);line-height:1.15;text-align:center;max-width:calc(var(--ic) + 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.4);letter-spacing:-.1px}
 .nolbsh .lb{text-shadow:none}
@@ -187,10 +195,34 @@ const PRESETS=[
 ['Fitness & wellness','Health & Fitness',['Strava','MyFitnessPal','Peloton','Nike Run Club','Fitbit','Calm','Headspace','Oura','Flo|Flo Period Tracker']],
 ['Work & productivity','Productivity',['Gmail','Google Drive','Google Docs','Google Calendar','Notion','Word|Microsoft Word','Excel|Microsoft Excel','Dropbox','Canva','Acrobat|Adobe Acrobat Reader']],
 ['Games','Games',['Roblox','Minecraft','Candy Crush|Candy Crush Saga','Clash Royale','Pokémon GO|Pokemon GO','Monopoly GO','Subway Surfers','Royal Match','NYT Games']],
-['News & sports','News',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']]
+['News & sports','News',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']],
+['Everyday mix','Favorites',['Instagram','WhatsApp|WhatsApp Messenger','Gmail','Google Maps','Spotify|Spotify Music','YouTube','Amazon|Amazon Shopping','Uber','Netflix','Venmo','ChatGPT|ChatGPT OpenAI','TikTok']],
+['Trending now','Trending',['ChatGPT|ChatGPT OpenAI','Threads|Threads Instagram','TikTok','CapCut|CapCut Video Editor','Temu','Google','Gemini|Google Gemini','SHEIN','Instagram','WhatsApp|WhatsApp Messenger','Telegram|Telegram Messenger','Max|HBO Max']],
+['Google apps','Google',['Google','Chrome|Google Chrome','Gmail','Google Maps','Google Photos','Google Drive','YouTube','Google Meet','Google Translate','Google Home','Google Calendar','Google Wallet']],
+['Microsoft apps','Microsoft',['Outlook|Microsoft Outlook','Teams|Microsoft Teams','Word|Microsoft Word','Excel|Microsoft Excel','PowerPoint|Microsoft PowerPoint','OneDrive|Microsoft OneDrive','OneNote|Microsoft OneNote','Edge|Microsoft Edge','Copilot|Microsoft Copilot','Authenticator|Microsoft Authenticator']],
+['Apple App Store apps','Apple',['Pages','Numbers','Keynote','iMovie','GarageBand','Apple Store','Apple Support','TestFlight','Apple Sports','Apple Invites']],
+['Photo & video editing','Creativity',['CapCut|CapCut Video Editor','Lightroom|Adobe Lightroom','VSCO','Snapseed','Canva','Picsart','Facetune','InShot|InShot Video Editor','Photoshop|Adobe Photoshop','Remini']],
+['Creator tools','Creator',['YouTube Studio','TikTok Studio','Edits|Edits Instagram','CapCut|CapCut Video Editor','Linktree','Later|Later Social Media','Buffer|Buffer Social','Patreon','Substack','Meta Business Suite']],
+['Sports & fantasy','Sports',['ESPN','Yahoo Fantasy','Sleeper|Sleeper Fantasy','NFL','NBA|NBA Official','MLB','NHL','theScore','FOX Sports','CBS Sports','Bleacher Report','FotMob']],
+['Casino & poker','Casino',['DraftKings Casino','FanDuel Casino','BetMGM Casino','Caesars Palace Online Casino','PokerStars|PokerStars Poker','WSOP|WSOP Poker','Golden Nugget Casino','Fanatics Casino','bet365 Casino','Hard Rock Bet Casino']],
+['Education & learning','Education',['Duolingo','Khan Academy','Quizlet','Photomath','Google Classroom','Coursera','Babbel','Brainly','Canvas Student','Chegg|Chegg Study']],
+['Kids & family','Family',['YouTube Kids','PBS Kids|PBS KIDS Games','Disney+|Disney Plus','Life360','ABCmouse','Khan Academy Kids','Toca Boca World','Roblox','Minecraft','Google Family Link']],
+['Smart home','Home',['Google Home','Alexa|Amazon Alexa','Ring|Ring Always Home','SimpliSafe','Philips Hue','SmartThings|SmartThings Samsung','Wyze','Kasa Smart','ecobee','Arlo|Arlo Secure']],
+['Cars, gas & EV','Car',['Tesla','Ford|FordPass','myChevrolet','Toyota','GasBuddy','Upside|Upside Gas','ChargePoint','PlugShare','Electrify America','Waze','SpotHero','ParkMobile']],
+['Weather','Weather',['The Weather Channel|Weather Channel','AccuWeather','Weather Underground','CARROT Weather','MyRadar','RadarScope','Windy|Windy.com','Clime|Clime NOAA Weather Radar']],
+['Real estate & home','Home',['Zillow','Realtor.com','Redfin','Trulia','Apartments.com','Zumper','Thumbtack','Angi','Nextdoor','Home Depot|The Home Depot']],
+['Gig work & side income','Work',['Uber Driver','Lyft Driver','DoorDash Dasher','Instacart Shopper','Spark Driver','Shipt Shopper','Upwork|Upwork for Freelancers','Fiverr','TaskRabbit Tasker','Amazon Flex','Rover|Rover Pet Sitter','Grubhub Driver']],
+['Budgeting, credit & taxes','Money',['Rocket Money','YNAB','Monarch Money','Empower|Empower Personal Dashboard','TurboTax','H&R Block|H&R Block Tax Prep','Experian','Credit Karma','Acorns','Stash|Stash Invest','Klarna','Afterpay']],
+['Phone, internet & TV providers','Utilities',['My Verizon','T-Mobile','myAT&T|AT&T','Xfinity','Spectrum|My Spectrum','Mint Mobile','Visible|Visible Wireless','Google Fi','Cricket|myCricket','Boost Mobile']],
+['Health & pharmacy','Health',['MyChart','CVS Pharmacy|CVS Health','Walgreens','GoodRx','Zocdoc','Teladoc','Hims','Ro|Ro Health','Kaiser Permanente','UnitedHealthcare']],
+['Reading & podcasts','Reading',['Kindle|Amazon Kindle','Libby|Libby by OverDrive','Audible','Goodreads','Medium','Substack','Flipboard','Pocket Casts','Overcast','Wattpad']],
+['Hotels & airlines','Travel',['Marriott Bonvoy','Hilton Honors','Hotels.com','Kayak','Tripadvisor','Southwest|Southwest Airlines','JetBlue','Alaska|Alaska Airlines','Hyatt|World of Hyatt','Vrbo']],
+['Security & passwords','Security',['1Password','Google Authenticator','Authenticator|Microsoft Authenticator','Bitwarden','LastPass','NordVPN','ExpressVPN','Proton VPN','Norton 360','Aura|Aura Identity Theft']],
+['Grocery & retail rewards','Shopping',['Kroger','Publix','Safeway','ALDI|ALDI USA','Walmart','Target','Costco','Sam\'s Club','Walgreens','CVS Pharmacy|CVS Health','Ibotta','Fetch|Fetch Rewards']],
+['Design & productivity','Design',['Canva','Adobe Express','Figma','Notion','Trello','Asana','Miro','Evernote','Todoist','Google Keep']]
 ];
 
-function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,cols:4,dockN:4,free:false,guides:true,pinch:true,top:0,valign:'start',gap:.4,side:20,rad:22.5,shadow:false,look:'normal',tint:'#ffb340',
+function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,cols:4,dockN:4,free:false,guides:true,pinch:true,sceneSwipe:true,sceneIdx:-1,top:0,valign:'start',gap:.4,side:20,rad:22.5,shadow:false,look:'normal',tint:'#ffb340',
  labels:true,lbs:12,lbw:'400',lbc:'#ffffff',lbsh:true,font:'system',pill:true,status:false,showDock:true,dockbg:true,
  wall:'dusk',wallImg:'',country:'us',groupMode:'page',scenes:[]}}
 let S;
@@ -212,7 +244,7 @@ function icHTML(a){
  const b=badgeOf(a),bd=b>0?`<b class="badge">${b>999?'999+':b}</b>`:'';
  if(a.folder){const its=a.items.slice(0,9).map(i=>S.apps[i]).filter(Boolean);
   return `<div class="ic fold"><div class="mini">${its.map(x=>x.icon?`<img src="${esc(x.icon)}" alt="" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>').join('')}</div>${bd}<i class="del">−</i></div>`}
- return `<div class="ic"><span>${esc((a.name||'?').trim().charAt(0).toUpperCase())}</span>${a.icon?`<img src="${esc(a.icon)}" alt="" draggable="false" onerror="this.remove()">`:''}${bd}<i class="del">−</i></div>`}
+ return `<div class="ic${a.icon?' hasimg':''}"><span>${esc((a.name||'?').trim().charAt(0).toUpperCase())}</span>${a.icon?`<div class="art"><img src="${esc(a.icon)}" alt="" draggable="false" onerror="this.closest('.ic').classList.remove('hasimg');this.parentNode.remove()"></div>`:''}${bd}<i class="del">−</i></div>`}
 function tile(id){const a=S.apps[id];if(!a)return'';return `<div class="app${drag&&drag.started&&drag.id===id?' dragging':''}" data-id="${esc(id)}">${icHTML(a)}<div class="lb">${esc(a.name)}</div></div>`}
 
 /* ---- data helpers ---- */
@@ -284,12 +316,17 @@ function render(){
  r.setProperty('--tint',S.tint);r.setProperty('--font',FONTS[S.font]||FONTS.system);
  sc.style.background=S.wallImg?`#000 center/cover no-repeat url("${S.wallImg}")`:(WALLS[S.wall]||WALLS.dusk);
  const none=!Object.keys(S.apps).length;
- pagesEl.innerHTML=S.pages.map((p,i)=>`<div class="page" data-p="${i}"><div class="grid">${p.map((id,j)=>id?tile(id):`<div class="slot" data-p="${i}" data-i="${j}"></div>`).join('')}</div>${none&&i===0&&!edit?'<div class="empty">Long-press anywhere to edit,<br>then tap + to add apps</div>':''}</div>`).join('');
+ pagesEl.innerHTML=S.pages.map((p,i)=>`<div class="page" data-p="${i}"><div class="grid">${p.map((id,j)=>id?tile(id):`<div class="slot" data-p="${i}" data-i="${j}"></div>`).join('')}</div>${none&&i===0?welcome():''}</div>`).join('')+
+  (edit&&used(S.pages[S.pages.length-1])?`<div class="page" data-p="${S.pages.length}"><div class="grid">${S.free?Array.from({length:per()},(_,j)=>`<div class="slot" data-p="${S.pages.length}" data-i="${j}"></div>`).join(''):''}</div><div class="newpg">New page — drag apps here</div></div>`:'');
  $('#dock').innerHTML=S.dock.map(tile).join('');
  $('#dockwrap').hidden=(!S.showDock||!dockMax())&&!edit;
  $('#status').hidden=!S.status;
  dots();
 }
+function welcome(){return `<div class="welcome"><b>Your home screen is empty</b>
+ <button data-w="groups">Add app groups</button><button data-w="search" class="sec">Search the App Store</button>
+ ${S.scenes.length?'<button data-w="scenes" class="sec">Load a saved scene</button>':''}${edit?'':'<button data-w="edit" class="sec">Edit layout</button>'}
+ <small>Tip: double-tap any empty space to start editing.</small></div>`}
 function curPage(){return Math.round(pagesEl.scrollLeft/Math.max(1,pagesEl.clientWidth))}
 function goPage(n){pagesEl.scrollTo({left:n*pagesEl.clientWidth,behavior:'smooth'})}
 function dots(){
@@ -314,7 +351,7 @@ const screen=$('#screen');
 screen.addEventListener('contextmenu',e=>e.preventDefault());
 screen.addEventListener('pointerdown',e=>{
  justEntered=false;
- if(e.target.closest('#top'))return;
+ if(e.target.closest('#top,.welcome'))return;
  down=[e.clientX,e.clientY];
  const a=e.target.closest('.app');
  if(edit){if(a&&!e.target.closest('.del'))drag={id:a.dataset.id,started:false,x:e.clientX,y:e.clientY};return}
@@ -362,6 +399,7 @@ function hover(x,y){
   return;
  }
  drag.tgt=null;
+ const np=el.closest('.page');if(np&&+np.dataset.p>=S.pages.length){S.pages.push(S.free?Array(per()).fill(null):[])}
  const sl=el.closest('.slot');
  if(sl){document.querySelectorAll('.slot.hot').forEach(n=>n.classList.remove('hot'));sl.classList.add('hot');if(placeAt(drag.id,+sl.dataset.p,+sl.dataset.i))render();return}
  if(el.closest('#dockwrap')){if(where(drag.id)[0]!=='d'&&move(drag.id,'d',S.dock.length))render();return}
@@ -397,13 +435,16 @@ function edgeCheck(x,y){
 }
 screen.addEventListener('click',e=>{
  if(justEntered){justEntered=false;return}
+ const w=e.target.closest('[data-w]');
+ if(w){const k=w.dataset.w;if(k==='groups')openAdd('presets');else if(k==='search')openAdd('search');else if(k==='scenes')openScenes();else{edit=true;render()}return}
  const tb=e.target.closest('[data-top]');
  if(tb){const k=tb.dataset.top;if(k==='add')openAdd();else if(k==='settings')openSettings();else if(k==='scenes')openScenes();else if(k==='fs')toggleFS();else{edit=false;normalize(true);save();render()}return}
  const d=e.target.closest('.del');
  if(d&&edit){removeApp(d.closest('.app').dataset.id);return}
  const a=e.target.closest('.app');
  if(!edit&&a&&S.apps[a.dataset.id]&&S.apps[a.dataset.id].folder){openFolder(a.dataset.id);return}
- if(edit&&!a){edit=false;normalize(true);save();render()}
+ if(edit&&!a){edit=false;normalize(true);save();render();return}
+ if(!edit&&!a&&!e.target.closest('.welcome')){const now=Date.now();if(now-(screen.lt||0)<320){screen.lt=0;edit=true;render()}else screen.lt=now}
 });
 
 /* ---- pinch / ctrl+scroll to resize icons ---- */
@@ -418,6 +459,19 @@ screen.addEventListener('touchcancel',()=>{if(pinch){pinch=null;save();render()}
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 screen.addEventListener('wheel',e=>{if(!e.ctrlKey||!S.pinch)return;e.preventDefault();setIc(S.ic*(1-e.deltaY*.01));clearTimeout(pinch_t);pinch_t=setTimeout(()=>{save();render()},250)},{passive:false});
 let pinch_t=null;
+
+/* ---- swipe up/down between scenes ---- */
+let sw=null;
+screen.addEventListener('touchstart',e=>{sw=e.touches.length===1&&!edit?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null},{passive:true});
+screen.addEventListener('touchmove',e=>{if(e.touches.length>1)sw=null},{passive:true});
+screen.addEventListener('touchend',e=>{
+ if(!sw||pinch||edit||!S.sceneSwipe||S.scenes.length<2||document.body.classList.contains('open')||!foldEl.hidden){sw=null;return}
+ const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+ if(dt>600||Math.abs(dy)<70||Math.abs(dx)>Math.abs(dy)*.6)return;
+ if(S.sceneIdx<0&&Object.keys(S.apps).length){toast('Save this screen as a scene first, so it isn’t lost');return}
+ const n=S.scenes.length,c=S.sceneIdx>=0?S.sceneIdx:0;
+ loadScene(((dy<0?c+1:c-1)+n)%n,true);
+});
 
 /* ---- full screen ---- */
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
@@ -482,10 +536,11 @@ function renderTab(){
   b.innerHTML=`<form id="sf" class="row"><input id="sq" type="search" placeholder="Search apps, e.g. Instagram" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></form><div id="res" class="res"></div>`;
   $('#sf').onsubmit=e=>{e.preventDefault();$('#sq').blur();doSearch($('#sq').value,$('#res'),(a,btn)=>{addApp(a);btn.querySelector('em').textContent='Added';toast('Added '+a.name)})};
  }else if(addTab==='presets'){
-  b.innerHTML=`<label class="f">Where to put a group<select id="gm">${[['page','On its own page'],['folder','In a folder'],['here','Fill the current page']].map(([v,l])=>`<option value="${v}" ${S.groupMode===v?'selected':''}>${l}</option>`).join('')}</select></label>`+
-   PRESETS.map(([n,,items],i)=>`<div class="grp"><div><b>${esc(n)}</b><small>${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
+  b.innerHTML=`<input id="gq" type="search" placeholder="Filter groups or apps, e.g. betting" autocomplete="off" style="margin-bottom:10px"><label class="f">Where to put a group<select id="gm">${[['page','On its own page'],['folder','In a folder'],['here','Fill the current page']].map(([v,l])=>`<option value="${v}" ${S.groupMode===v?'selected':''}>${l}</option>`).join('')}</select></label>`+
+   PRESETS.map(([n,,items],i)=>`<div class="grp" data-s="${esc((n+' '+items.join(' ')).toLowerCase())}"><div><b>${esc(n)}</b><small>${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
    `<p class="note">Icons come live from the App Store. Apps already on your screen are skipped.</p>`;
   $('#gm').onchange=e=>{S.groupMode=e.target.value;save()};
+  $('#gq').oninput=e=>{const q=e.target.value.trim().toLowerCase();b.querySelectorAll('.grp').forEach(g=>g.style.display=!q||g.dataset.s.includes(q)?'':'none')};
  }else{
   b.innerHTML=`<label class="f">App name<input id="cn" placeholder="e.g. My Bank"></label>
   <label class="f">Icon image<input id="cf" type="file" accept="image/*"></label>
@@ -569,18 +624,26 @@ function shrink(file,max,square,type,q){return new Promise((res,rej)=>{const u=U
  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 
 /* ---- scenes ---- */
-function snapshot(){const o=JSON.parse(JSON.stringify(S));delete o.scenes;return o}
+function snapshot(){const o=JSON.parse(JSON.stringify(S));delete o.scenes;delete o.sceneIdx;return o}
+function stamp(){const d=new Date();return d.toLocaleDateString([], {month:'short',day:'numeric'})+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+function keepActive(){const s=S.scenes[S.sceneIdx];if(s){s.data=snapshot();s.at=stamp()}}
+function loadScene(i,quiet){
+ const s=S.scenes[i];if(!s)return;
+ keepActive();
+ const keep=S.scenes,sw=S.sceneSwipe;S=Object.assign(def(),JSON.parse(JSON.stringify(s.data)));S.scenes=keep;S.sceneIdx=i;S.sceneSwipe=sw;
+ closeFold();save();render();pagesEl.scrollLeft=0;toast((quiet?'':'Loaded ')+'“'+s.name+'”'+(quiet?`  ${i+1}/${keep.length}`:''));
+}
 function countApps(o){return Object.values(o.apps||{}).filter(a=>!a.folder).length}
 function openScenes(){
  sheet(head('Scenes')+`<p class="note" style="margin-top:0">A scene saves everything on screen — apps, folders, wallpaper and style — so you can switch setups between shots.</p>
  <form id="scf" class="row"><input id="scn" placeholder="Scene name, e.g. Betting shoot" autocomplete="off"><button class="btn">Save</button></form>
- ${S.scenes.length?S.scenes.map((s,i)=>`<div class="grp"><div><b>${esc(s.name)}</b><small>${countApps(s.data)} apps · saved ${esc(s.at)}</small></div><button class="btn sm" data-act="scload" data-i="${i}">Load</button><button class="btn gray sm" data-act="scdel" data-i="${i}" aria-label="Delete">Delete</button></div>`).join(''):'<p class="note">No saved scenes yet.</p>'}
- <p class="note">Loading a scene replaces what’s on screen now, so save the current one first if you want to keep it.</p>`);
+ ${S.scenes.length?S.scenes.map((s,i)=>`<div class="grp"><div><b>${esc(s.name)}${i===S.sceneIdx?' · on screen':''}</b><small>${countApps(s.data)} apps · saved ${esc(s.at)}</small></div><button class="btn sm" data-act="scload" data-i="${i}">Load</button><button class="btn gray sm" data-act="scdel" data-i="${i}" aria-label="Delete">Delete</button></div>`).join(''):'<p class="note">No saved scenes yet.</p>'}
+ <label class="tg" style="border-radius:12px;margin-top:12px"><span>Swipe up / down to switch scenes</span><input type="checkbox" data-k="sceneSwipe" ${S.sceneSwipe?'checked':''}></label>
+ <p class="note">Each scene works like its own home screen: swipe up or down on the screen to move between them (left/right still changes pages). Changes you make are kept in the scene that’s on screen.</p>`);
  $('#scf').onsubmit=e=>{e.preventDefault();const n=$('#scn').value.trim();if(!n){toast('Give the scene a name');return}
-  const d=new Date(),at=d.toLocaleDateString([], {month:'short',day:'numeric'})+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-  const i=S.scenes.findIndex(s=>s.name.toLowerCase()===n.toLowerCase()),entry={name:n,at,data:snapshot()};
-  const old=S.scenes.slice();if(i>=0)S.scenes[i]=entry;else S.scenes.push(entry);
-  if(save()){toast((i>=0?'Updated “':'Saved “')+n+'”');openScenes()}else S.scenes=old;
+  const i=S.scenes.findIndex(s=>s.name.toLowerCase()===n.toLowerCase()),entry={name:n,at:stamp(),data:snapshot()};
+  const old=S.scenes.slice(),oi=S.sceneIdx;if(i>=0)S.scenes[i]=entry;else S.scenes.push(entry);S.sceneIdx=i>=0?i:S.scenes.length-1;
+  if(!save()){S.scenes=old;S.sceneIdx=oi}else{toast((i>=0?'Updated “':'Saved “')+n+'”');openScenes()}
  };
 }
 
@@ -660,8 +723,8 @@ sheetEl.addEventListener('click',async e=>{
  }
  else if(act==='fopen'){const f=cur;closeSheet();openFolder(f)}
  else if(act==='fdel'){removeApp(cur);closeSheet()}
- else if(act==='scload'){const s=S.scenes[+b.dataset.i];if(!s)return;const keep=S.scenes;S=Object.assign(def(),JSON.parse(JSON.stringify(s.data)));S.scenes=keep;closeFold();save();render();pagesEl.scrollLeft=0;toast('Loaded “'+s.name+'”');openScenes()}
- else if(act==='scdel'){if(b.dataset.sure){S.scenes.splice(+b.dataset.i,1);save();openScenes()}else{b.dataset.sure=1;b.textContent='Sure?'}}
+ else if(act==='scload'){loadScene(+b.dataset.i);openScenes()}
+ else if(act==='scdel'){if(b.dataset.sure){const di=+b.dataset.i;S.scenes.splice(di,1);if(S.sceneIdx===di)S.sceneIdx=-1;else if(S.sceneIdx>di)S.sceneIdx--;save();openScenes()}else{b.dataset.sure=1;b.textContent='Sure?'}}
  else if(act==='gridp'){S.cols=+b.dataset.c;S.rows=+b.dataset.r;normalize(true);save();render();openSettings()}
  else if(act==='style'){S.style=b.dataset.v;S.rad=S.style==='ios'?22.5:50;S.cols=S.dockN=S.style==='ios'?4:5;if(S.style!=='ios'&&S.font==='system')S.font='android';if(S.style==='ios'&&S.font==='android')S.font='system';save();render();openSettings()}
  else if(act==='wall'){S.wall=b.dataset.v;S.wallImg='';save();render();openSettings()}
