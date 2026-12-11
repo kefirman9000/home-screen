@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#000000">
 <title>Home Screen Mock</title>
 <style>
-:root{--ic:60px;--cols:4;--dockn:4;--r:22.5%}
+:root{--ic:60px;--cols:4;--dockn:4;--r:22.5%;--lbs:12px;--lbc:#fff;--lbw:400;--gap:.4;--side:20px;--tint:#ffb340;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Helvetica Neue",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Helvetica Neue",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -21,23 +21,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-appl
 #status svg{height:12px;fill:#fff;margin-left:6px}
 #pages{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 #pages::-webkit-scrollbar{display:none}
-.page{flex:0 0 100%;scroll-snap-align:start;padding:12px calc(var(--ic)*.34) 0;transition:padding-top .2s;position:relative}
+.page{flex:0 0 100%;scroll-snap-align:start;padding:12px var(--side) 0;transition:padding-top .2s;position:relative}
 .edit .page{padding-top:56px}
-.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:calc(var(--ic)*.4);align-content:start}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:calc(var(--ic)*var(--gap));align-content:start}
 .empty{position:absolute;left:24px;right:24px;top:40%;text-align:center;color:#fff;font-size:15px;line-height:1.4;text-shadow:0 1px 4px rgba(0,0,0,.5);opacity:.85}
 
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;touch-action:manipulation}
-.ic{width:var(--ic);height:var(--ic);border-radius:var(--r);position:relative;background:linear-gradient(#a1a1a6,#636366);display:grid;place-items:center;color:#fff;font-weight:600;font-size:calc(var(--ic)*.42)}
+.ic{width:var(--ic);height:var(--ic);border-radius:var(--r);position:relative;background:linear-gradient(#a1a1a6,#636366);display:grid;place-items:center;color:#fff;font-weight:600;font-size:calc(var(--ic)*.42);transition:transform .15s}
 .ic img{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r);object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.lb{color:#fff;font-size:12px;line-height:1.15;text-align:center;max-width:calc(var(--ic) + 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.4);letter-spacing:-.1px}
+.shadow .ic{box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.tint .ic img,.tint .mini img{filter:grayscale(1) brightness(1.08) contrast(1.05)}
+.tint .ic:not(.fold)::after{content:"";position:absolute;inset:0;border-radius:var(--r);background:var(--tint);mix-blend-mode:multiply;pointer-events:none}
+.gray .ic img,.gray .mini img{filter:grayscale(1)}
+.ic.fold{background:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+.mini{position:absolute;inset:calc(var(--ic)*.12);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(var(--ic)*.2);gap:calc(var(--ic)*.06);align-content:start}
+.mini img{position:static;width:100%;height:100%;border-radius:22%;object-fit:cover}
+.mini i{background:rgba(255,255,255,.35);border-radius:22%}
+.lb{color:var(--lbc);font-family:var(--font);font-size:var(--lbs);font-weight:var(--lbw);line-height:1.15;text-align:center;max-width:calc(var(--ic) + 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.4);letter-spacing:-.1px}
+.nolbsh .lb{text-shadow:none}
 .nolab .lb,#dock .lb{display:none}
-.badge{position:absolute;top:-6px;right:-8px;min-width:23px;height:23px;padding:0 7px;border-radius:12px;background:#ff3b30;color:#fff;font:500 14px/23px -apple-system,system-ui,sans-serif;text-align:center;z-index:1}
-.del{display:none;position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:rgba(110,110,118,.9);color:#fff;font:700 18px/22px system-ui;text-align:center;font-style:normal;z-index:2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.badge{position:absolute;top:-6px;right:-8px;min-width:23px;height:23px;padding:0 7px;border-radius:12px;background:#ff3b30;color:#fff;font:500 14px/23px -apple-system,system-ui,sans-serif;text-align:center;z-index:2}
+.del{display:none;position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:rgba(110,110,118,.9);color:#fff;font:700 18px/22px system-ui;text-align:center;font-style:normal;z-index:3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .edit .del{display:block}
 .edit .app{touch-action:none;animation:jig .25s infinite alternate ease-in-out}
 .edit .app:nth-child(2n){animation-delay:-.12s;animation-direction:alternate-reverse}
 @keyframes jig{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
 .app.dragging{opacity:.2}
+.app.target .ic{transform:scale(1.18);box-shadow:0 0 0 3px rgba(255,255,255,.55)}
 #ghost{position:fixed;display:none;pointer-events:none;z-index:60;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
 
 #mid{height:40px;display:flex;align-items:center;justify-content:center}
@@ -47,15 +57,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-appl
 #dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
 #dots i.on{background:#fff}
 #dockwrap{padding:0 10px}
+#dockwrap[hidden]{display:none}
 #dock{display:grid;grid-template-columns:repeat(var(--dockn),minmax(0,1fr));justify-items:center;align-items:center;padding:16px 6px;border-radius:36px;min-height:calc(var(--ic) + 32px);background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
-.android #dock{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.android #dock,.nodockbg #dock{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .android #pill{width:calc(100% - 40px);justify-content:flex-start;height:44px;border-radius:22px;padding:0 18px;font-size:15px}
 
 #top{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:14px;right:14px;display:none;justify-content:space-between;z-index:20}
 .edit #top{display:flex}
 #top div{display:flex;gap:8px}
-.pill{border:0;height:34px;min-width:34px;padding:0 16px;border-radius:17px;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;background:rgba(120,120,128,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);cursor:pointer}
+.pill{border:0;height:34px;min-width:34px;padding:0 15px;border-radius:17px;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;background:rgba(120,120,128,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);cursor:pointer}
 .pill svg{width:17px;height:17px;fill:#fff;vertical-align:-3px}
+
+#fold{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.15);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);animation:fin .2s ease-out}
+#fold[hidden]{display:none}
+@keyframes fin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.ft{width:min(84vw,350px);color:#fff;font-family:var(--font);font-size:30px;font-weight:600;margin:0 0 16px 8px;text-shadow:0 1px 4px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg{width:min(84vw,350px);max-height:62vh;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:calc(var(--ic)*.35);padding:26px 14px;border-radius:38px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+#fe{margin-top:18px}
 
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 130px);transform:translateX(-50%);background:rgba(30,30,32,.92);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:88vw;text-align:center;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
@@ -76,27 +94,31 @@ textarea{height:90px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
 .btn{border:0;background:#0a84ff;color:#fff;font:600 15px system-ui;padding:11px 16px;border-radius:10px;cursor:pointer;white-space:nowrap;display:inline-block;text-align:center}
 .btn.gray{background:var(--card);color:var(--tx);border:1px solid var(--ln)}
 .btn.red{background:#ff3b30}
+.btn.sm{padding:8px 12px;font-size:14px}
 .btn:disabled{opacity:.6}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .res{display:flex;flex-direction:column;gap:6px}
 .ri{display:flex;align-items:center;gap:12px;background:var(--card);border:0;border-radius:12px;padding:8px 12px 8px 8px;text-align:left;color:var(--tx);cursor:pointer;font:inherit;width:100%}
-.ri img{width:48px;height:48px;border-radius:11px;flex:none}
+.ri>img{width:48px;height:48px;border-radius:11px;flex:none}
+.ri .ic{--ic:44px;flex:none;font-size:18px}
 .ri span{flex:1;overflow:hidden}
 .ri b,.ri small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ri small{color:var(--mut);font-size:13px}
 .ri em{font-style:normal;color:#0a84ff;font-weight:600;background:var(--sb);padding:5px 14px;border-radius:14px}
-.grp{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
+.grp{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px}
 .grp div{flex:1}
 .grp small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
 .f{display:block;margin:0 0 12px;color:var(--mut);font-size:13px}
 .f input,.f select{margin-top:5px}
-.tg{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:11px 12px;border-bottom:1px solid var(--ln)}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);padding:10px 12px;border-bottom:1px solid var(--ln);min-height:46px}
 .tg:first-child{border-radius:12px 12px 0 0}.tg:last-child{border-radius:0 0 12px 12px;border-bottom:0}
+.tg:only-child{border-radius:12px}
 .tg input[type=checkbox]{width:22px;height:22px;flex:none}
 .tg input[type=range]{width:50%;padding:0;border:0;background:none}
-.tg select{width:auto}
-.box{margin-bottom:16px}
-h4{margin:18px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
+.tg input[type=color]{width:48px;height:32px;padding:2px;flex:none}
+.tg select{width:auto;max-width:55%;padding:7px 10px}
+.box{margin-bottom:6px}
+h4{margin:20px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
 .walls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .walls button{aspect-ratio:9/16;border-radius:10px;border:2px solid transparent;cursor:pointer}
 .walls button.on{border-color:#0a84ff}
@@ -104,7 +126,6 @@ h4{margin:18px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
 .aprev .ic{--ic:76px}
 .note{color:var(--mut);font-size:13px;line-height:1.45}
 .chk{display:flex;gap:10px;align-items:center;margin-bottom:12px;color:var(--tx)}
-.chk input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -114,10 +135,11 @@ h4{margin:18px 0 8px;font-size:13px;color:var(--mut);font-weight:500}
   <div id="mid"><div id="pill"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>Search</div><div id="dots"></div></div>
   <div id="dockwrap"><div id="dock"></div></div>
   <div id="top">
-    <div><button class="pill" data-top="add" aria-label="Add apps">+</button><button class="pill" data-top="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button></div>
+    <div><button class="pill" data-top="add" aria-label="Add apps">+</button><button class="pill" data-top="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button><button class="pill" data-top="scenes">Scenes</button></div>
     <button class="pill" data-top="done">Done</button>
   </div>
 </div>
+<div id="fold" hidden><div class="ft"></div><div class="fg"></div><button class="pill" id="fe" hidden>Edit folder</button></div>
 <div id="ghost"></div>
 <div id="toast"></div>
 <div id="scrim"></div>
@@ -130,6 +152,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const newId=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 const WALLS={
  dusk:'radial-gradient(110% 70% at 15% 5%,#ff9a8b 0,transparent 55%),radial-gradient(100% 70% at 95% 95%,#5b4bdb 0,transparent 60%),linear-gradient(170deg,#2b1055,#7597de)',
@@ -141,43 +164,75 @@ const WALLS={
  sky:'linear-gradient(175deg,#89c2f5,#c9e4ff 55%,#f5f9ff)',
  black:'#000'
 };
+const FONTS={system:'-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,sans-serif',rounded:'ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif',android:'Roboto,"Google Sans","Product Sans",system-ui,sans-serif',serif:'ui-serif,"New York",Georgia,serif',mono:'ui-monospace,Menlo,monospace'};
 
+// [group name, folder name, apps "Label|search term"]
 const PRESETS=[
-['AI chatbots',['ChatGPT|ChatGPT OpenAI','Claude|Claude by Anthropic','Gemini|Google Gemini','Copilot|Microsoft Copilot','Perplexity|Perplexity AI','Grok|Grok AI','Meta AI|Meta AI','DeepSeek|DeepSeek AI','Character.AI|Character AI','Le Chat|Le Chat Mistral']],
-['Sports betting',['DraftKings|DraftKings Sportsbook','FanDuel|FanDuel Sportsbook','BetMGM|BetMGM Sportsbook','Caesars|Caesars Sportsbook','Fanatics|Fanatics Sportsbook','bet365|bet365 Sportsbook','Hard Rock Bet','theScore Bet','PrizePicks','Underdog|Underdog Fantasy','Kalshi','ESPN']],
-['Social media',['Instagram','TikTok','Facebook','X|X Twitter','Threads|Threads Instagram','Snapchat','Reddit','Pinterest','LinkedIn','YouTube','Bluesky|Bluesky Social','Discord']],
-['Messaging & calls',['WhatsApp|WhatsApp Messenger','Messenger|Facebook Messenger','Telegram|Telegram Messenger','Signal|Signal Private Messenger','Slack','Zoom|Zoom Workplace','Teams|Microsoft Teams','Gmail','Outlook|Microsoft Outlook']],
-['Streaming & video',['Netflix','YouTube','Disney+|Disney Plus','HBO Max','Hulu','Prime Video|Amazon Prime Video','Peacock|Peacock TV','Paramount+|Paramount Plus','Apple TV','Twitch','Tubi','Pluto TV']],
-['Music & audio',['Spotify|Spotify Music','Apple Music','Pandora','SoundCloud','Amazon Music','YouTube Music','Shazam','Audible','iHeart|iHeartRadio']],
-['Banking & payments',['Chase|Chase Mobile','Bank of America|Bank of America Mobile Banking','Wells Fargo|Wells Fargo Mobile','Capital One|Capital One Mobile','PayPal','Venmo','Cash App','Zelle','Credit Karma','Chime|Chime Mobile Banking','Amex|American Express']],
-['Investing & crypto',['Robinhood','Coinbase','Webull','Fidelity|Fidelity Investments','Schwab|Schwab Mobile','E*TRADE|E TRADE','Crypto.com','Kraken','MetaMask','Binance.US']],
-['Shopping',['Amazon|Amazon Shopping','Walmart','Target','Temu','SHEIN','eBay','Etsy','Costco','Best Buy','Home Depot|The Home Depot']],
-['Food & delivery',['DoorDash','Uber Eats','Grubhub','Instacart','Starbucks',"McDonald's|McDonalds",'Chick-fil-A','Domino\'s|Dominos Pizza','Taco Bell','Chipotle']],
-['Travel & rides',['Uber','Lyft','Airbnb','Google Maps','Waze','Expedia','Booking.com','Delta|Fly Delta','United|United Airlines','American|American Airlines','Hopper']],
-['Dating',['Tinder','Bumble','Hinge','Match|Match Dating','OkCupid','Grindr','Coffee Meets Bagel']],
-['Fitness & wellness',['Strava','MyFitnessPal','Peloton','Nike Run Club','Fitbit','Calm','Headspace','Oura','Flo|Flo Period Tracker']],
-['Work & productivity',['Gmail','Google Drive','Google Docs','Google Calendar','Notion','Word|Microsoft Word','Excel|Microsoft Excel','Dropbox','Canva','Acrobat|Adobe Acrobat Reader']],
-['Games',['Roblox','Minecraft','Candy Crush|Candy Crush Saga','Clash Royale','Pokémon GO|Pokemon GO','Monopoly GO','Subway Surfers','Royal Match','NYT Games']],
-['News & sports',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']]
+['AI chatbots','AI',['ChatGPT|ChatGPT OpenAI','Claude|Claude by Anthropic','Gemini|Google Gemini','Copilot|Microsoft Copilot','Perplexity|Perplexity AI','Grok|Grok AI','Meta AI|Meta AI','DeepSeek|DeepSeek AI','Character.AI|Character AI','Le Chat|Le Chat Mistral']],
+['Sports betting','Sports',['DraftKings|DraftKings Sportsbook','FanDuel|FanDuel Sportsbook','BetMGM|BetMGM Sportsbook','Caesars|Caesars Sportsbook','Fanatics|Fanatics Sportsbook','bet365|bet365 Sportsbook','Hard Rock Bet','theScore Bet','PrizePicks','Underdog|Underdog Fantasy','Kalshi','ESPN']],
+['Social media','Social',['Instagram','TikTok','Facebook','X|X Twitter','Threads|Threads Instagram','Snapchat','Reddit','Pinterest','LinkedIn','YouTube','Bluesky|Bluesky Social','Discord']],
+['Messaging & calls','Messaging',['WhatsApp|WhatsApp Messenger','Messenger|Facebook Messenger','Telegram|Telegram Messenger','Signal|Signal Private Messenger','Slack','Zoom|Zoom Workplace','Teams|Microsoft Teams','Gmail','Outlook|Microsoft Outlook']],
+['Streaming & video','Entertainment',['Netflix','YouTube','Disney+|Disney Plus','HBO Max','Hulu','Prime Video|Amazon Prime Video','Peacock|Peacock TV','Paramount+|Paramount Plus','Apple TV','Twitch','Tubi','Pluto TV']],
+['Music & audio','Music',['Spotify|Spotify Music','Apple Music','Pandora','SoundCloud','Amazon Music','YouTube Music','Shazam','Audible','iHeart|iHeartRadio']],
+['Banking & payments','Finance',['Chase|Chase Mobile','Bank of America|Bank of America Mobile Banking','Wells Fargo|Wells Fargo Mobile','Capital One|Capital One Mobile','PayPal','Venmo','Cash App','Zelle','Credit Karma','Chime|Chime Mobile Banking','Amex|American Express']],
+['Investing & crypto','Investing',['Robinhood','Coinbase','Webull','Fidelity|Fidelity Investments','Schwab|Schwab Mobile','E*TRADE|E TRADE','Crypto.com','Kraken','MetaMask','Binance.US']],
+['Shopping','Shopping',['Amazon|Amazon Shopping','Walmart','Target','Temu','SHEIN','eBay','Etsy','Costco','Best Buy','Home Depot|The Home Depot']],
+['Food & delivery','Food & Drink',['DoorDash','Uber Eats','Grubhub','Instacart','Starbucks',"McDonald's|McDonalds",'Chick-fil-A',"Domino's|Dominos Pizza",'Taco Bell','Chipotle']],
+['Travel & rides','Travel',['Uber','Lyft','Airbnb','Google Maps','Waze','Expedia','Booking.com','Delta|Fly Delta','United|United Airlines','American|American Airlines','Hopper']],
+['Dating','Dating',['Tinder','Bumble','Hinge','Match|Match Dating','OkCupid','Grindr','Coffee Meets Bagel']],
+['Fitness & wellness','Health & Fitness',['Strava','MyFitnessPal','Peloton','Nike Run Club','Fitbit','Calm','Headspace','Oura','Flo|Flo Period Tracker']],
+['Work & productivity','Productivity',['Gmail','Google Drive','Google Docs','Google Calendar','Notion','Word|Microsoft Word','Excel|Microsoft Excel','Dropbox','Canva','Acrobat|Adobe Acrobat Reader']],
+['Games','Games',['Roblox','Minecraft','Candy Crush|Candy Crush Saga','Clash Royale','Pokémon GO|Pokemon GO','Monopoly GO','Subway Surfers','Royal Match','NYT Games']],
+['News & sports','News',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']]
 ];
 
-function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,labels:true,pill:true,status:false,wall:'dusk',wallImg:'',country:'us',groupPage:true}}
+function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,gap:.4,side:20,rad:22.5,shadow:false,look:'normal',tint:'#ffb340',
+ labels:true,lbs:12,lbw:'400',lbc:'#ffffff',lbsh:true,font:'system',pill:true,status:false,showDock:true,dockbg:true,
+ wall:'dusk',wallImg:'',country:'us',groupMode:'page',scenes:[]}}
 let S;
 try{S=Object.assign(def(),JSON.parse(localStorage.getItem(K)||'null')||{})}catch(e){S=def()}
 if(!Array.isArray(S.pages)||!S.pages.length)S.pages=[[]];
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Couldn’t save — storage is full. Try a smaller wallpaper photo.')}}
+if(!Array.isArray(S.scenes))S.scenes=[];
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){toast('Couldn’t save — storage is full. Delete a scene or use a smaller wallpaper photo.');return false}}
 
-let edit=false,drag=null,lp=null,down=null,justEntered=false,cur=null,addTab='search';
+let edit=false,drag=null,lp=null,down=null,justEntered=false,cur=null,addTab='search',openF=null;
 const pagesEl=$('#pages'),ghost=$('#ghost');
 const cols=()=>S.style==='ios'?4:5;
 const per=()=>cols()*S.rows;
 
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800)}
 
-function icHTML(a){return `<div class="ic"><span>${esc((a.name||'?').trim().charAt(0).toUpperCase())}</span>${a.icon?`<img src="${esc(a.icon)}" alt="" draggable="false" onerror="this.remove()">`:''}${a.badge>0?`<b class="badge">${a.badge>999?'999+':a.badge}</b>`:''}<i class="del">−</i></div>`}
+function badgeOf(a){return a.folder?a.items.reduce((s,i)=>s+((S.apps[i]&&S.apps[i].badge)||0),0):(a.badge||0)}
+function icHTML(a){
+ const b=badgeOf(a),bd=b>0?`<b class="badge">${b>999?'999+':b}</b>`:'';
+ if(a.folder){const its=a.items.slice(0,9).map(i=>S.apps[i]).filter(Boolean);
+  return `<div class="ic fold"><div class="mini">${its.map(x=>x.icon?`<img src="${esc(x.icon)}" alt="" onerror="this.replaceWith(document.createElement('i'))">`:'<i></i>').join('')}</div>${bd}<i class="del">−</i></div>`}
+ return `<div class="ic"><span>${esc((a.name||'?').trim().charAt(0).toUpperCase())}</span>${a.icon?`<img src="${esc(a.icon)}" alt="" draggable="false" onerror="this.remove()">`:''}${bd}<i class="del">−</i></div>`}
 function tile(id){const a=S.apps[id];if(!a)return'';return `<div class="app${drag&&drag.started&&drag.id===id?' dragging':''}" data-id="${esc(id)}">${icHTML(a)}<div class="lb">${esc(a.name)}</div></div>`}
 
+/* ---- data helpers ---- */
+function where(id){let i=S.dock.indexOf(id);if(i>=0)return['d',i];for(let p=0;p<S.pages.length;p++){i=S.pages[p].indexOf(id);if(i>=0)return[p,i]}return[null,-1]}
+function folderOf(id){for(const k in S.apps){const a=S.apps[k];if(a.folder&&a.items.includes(id))return k}return null}
+const arr=c=>c==='d'?S.dock:S.pages[c];
+function move(id,c,i){
+ const [c0,i0]=where(id);
+ if(c===c0&&i===i0)return false;
+ if(c==='d'&&c0!=='d'&&S.dock.length>=cols())return false;
+ if(c0!==null)arr(c0).splice(i0,1);
+ const a=arr(c);a.splice(Math.min(i,a.length),0,id);return true;
+}
+function dissolve(fid){
+ const F=S.apps[fid];if(!F||F.items.length>1)return;
+ const [c,i]=where(fid);
+ if(c!==null){if(F.items.length===1)arr(c)[i]=F.items[0];else arr(c).splice(i,1)}
+ delete S.apps[fid];if(openF===fid)closeFold();
+}
+function detach(id){
+ const [c,i]=where(id);if(c!==null){arr(c).splice(i,1);return}
+ const f=folderOf(id);if(f){const F=S.apps[f];F.items.splice(F.items.indexOf(id),1);dissolve(f)}
+}
 function normalize(dropEmpty){
+ for(const k in S.apps){const a=S.apps[k];if(a.folder)a.items=a.items.filter(i=>S.apps[i]&&!S.apps[i].folder)}
  for(const p of S.pages)for(let i=p.length-1;i>=0;i--)if(!S.apps[p[i]])p.splice(i,1);
  S.dock=S.dock.filter(id=>S.apps[id]);
  while(S.dock.length>cols()){const x=S.dock.pop();S.pages[S.pages.length-1].push(x)}
@@ -185,53 +240,62 @@ function normalize(dropEmpty){
  for(let i=0;i<S.pages.length;i++)while(S.pages[i].length>max){const x=S.pages[i].pop();if(!S.pages[i+1])S.pages.push([]);S.pages[i+1].unshift(x)}
  if(dropEmpty){S.pages=S.pages.filter(p=>p.length);if(!S.pages.length)S.pages=[[]]}
 }
+function placeOnPage(id,pg){
+ let p=pg!=null?pg:curPage();if(p>=S.pages.length)p=S.pages.length-1;
+ while(S.pages[p]&&S.pages[p].length>=per())p++;
+ if(!S.pages[p]){S.pages.push([]);p=S.pages.length-1}
+ S.pages[p].push(id);
+}
+function addApp(a,pg,folderId){
+ const id=newId();
+ S.apps[id]={name:a.name,icon:a.icon||'',badge:0,group:a.group||''};
+ if(folderId&&S.apps[folderId])S.apps[folderId].items.push(id);else placeOnPage(id,pg);
+ save();render();return id;
+}
+function removeApp(id){
+ const a=S.apps[id];if(!a)return;
+ if(a.folder){const [c,i]=where(id);if(c!==null)arr(c).splice(i,1,...a.items);delete S.apps[id];if(openF===id)closeFold()}
+ else{detach(id);delete S.apps[id]}
+ normalize(false);save();render();
+}
 
+/* ---- render ---- */
 function render(){
  normalize(false);
- const sc=$('#screen');
+ const sc=$('#screen'),bc=document.body.classList;
  sc.classList.toggle('edit',edit);
- document.body.classList.toggle('android',S.style!=='ios');
- sc.classList.toggle('android',S.style!=='ios');
- sc.classList.toggle('nolab',!S.labels);
+ bc.toggle('android',S.style!=='ios');bc.toggle('nolab',!S.labels);bc.toggle('shadow',!!S.shadow);
+ bc.toggle('tint',S.look==='tint');bc.toggle('gray',S.look==='gray');bc.toggle('nodockbg',!S.dockbg);bc.toggle('nolbsh',!S.lbsh);
  const r=document.documentElement.style;
- r.setProperty('--ic',S.ic+'px');r.setProperty('--cols',cols());r.setProperty('--dockn',cols());r.setProperty('--r',S.style==='ios'?'22.5%':'50%');
+ r.setProperty('--ic',S.ic+'px');r.setProperty('--cols',cols());r.setProperty('--dockn',cols());r.setProperty('--r',S.rad+'%');
+ r.setProperty('--lbs',S.lbs+'px');r.setProperty('--lbw',S.lbw);r.setProperty('--lbc',S.lbc);r.setProperty('--gap',S.gap);r.setProperty('--side',S.side+'px');
+ r.setProperty('--tint',S.tint);r.setProperty('--font',FONTS[S.font]||FONTS.system);
  sc.style.background=S.wallImg?`#000 center/cover no-repeat url("${S.wallImg}")`:(WALLS[S.wall]||WALLS.dusk);
  const none=!Object.keys(S.apps).length;
  pagesEl.innerHTML=S.pages.map((p,i)=>`<div class="page" data-p="${i}"><div class="grid">${p.map(tile).join('')}</div>${none&&i===0&&!edit?'<div class="empty">Long-press anywhere to edit,<br>then tap + to add apps</div>':''}</div>`).join('');
  $('#dock').innerHTML=S.dock.map(tile).join('');
+ $('#dockwrap').hidden=!S.showDock&&!edit;
  $('#status').hidden=!S.status;
  dots();
 }
 function curPage(){return Math.round(pagesEl.scrollLeft/Math.max(1,pagesEl.clientWidth))}
 function goPage(n){pagesEl.scrollTo({left:n*pagesEl.clientWidth,behavior:'smooth'})}
 function dots(){
- const n=S.pages.length,c=Math.min(curPage(),n-1);
- const showPill=S.pill&&!edit;
+ const n=S.pages.length,c=Math.min(curPage(),n-1),showPill=S.pill&&!edit;
  $('#pill').style.display=showPill?'':'none';
  $('#dots').style.display=showPill||n<2?'none':'flex';
  $('#dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i===c?'on':''}"></i>`).join('');
 }
 pagesEl.addEventListener('scroll',()=>{cancelAnimationFrame(dots.f);dots.f=requestAnimationFrame(dots)},{passive:true});
 
-function where(id){let i=S.dock.indexOf(id);if(i>=0)return['d',i];for(let p=0;p<S.pages.length;p++){i=S.pages[p].indexOf(id);if(i>=0)return[p,i]}return[null,-1]}
-const arr=c=>c==='d'?S.dock:S.pages[c];
-function move(id,c,i){
- const [c0,i0]=where(id);
- if(c===c0&&i===i0)return false;
- if(c==='d'&&c0!=='d'&&S.dock.length>=cols()){return false}
- if(c0!==null)arr(c0).splice(i0,1);
- const a=arr(c);a.splice(Math.min(i,a.length),0,id);return true;
-}
-function addApp(a,pg){
- const id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- S.apps[id]={name:a.name,icon:a.icon||'',badge:0};
- let p=pg!=null?pg:curPage();
- if(p>=S.pages.length)p=S.pages.length-1;
- while(S.pages[p]&&S.pages[p].length>=per())p++;
- if(!S.pages[p])S.pages.push([]),p=S.pages.length-1;
- S.pages[p].push(id);save();render();return id;
-}
-function removeApp(id){delete S.apps[id];const [c,i]=where(id);if(c!==null)arr(c).splice(i,1);save();render()}
+/* ---- folder overlay ---- */
+const foldEl=$('#fold');
+function openFolder(fid){const F=S.apps[fid];if(!F||!F.folder)return;openF=fid;
+ foldEl.querySelector('.ft').textContent=F.name;foldEl.querySelector('.fg').innerHTML=F.items.map(tile).join('');
+ $('#fe').hidden=!edit;foldEl.hidden=false}
+function closeFold(){foldEl.hidden=true;openF=null}
+foldEl.addEventListener('contextmenu',e=>e.preventDefault());
+foldEl.addEventListener('click',e=>{if(e.target.closest('#fe')){const f=openF;closeFold();openFolderSheet(f);return}if(!e.target.closest('.fg'))closeFold()});
 
 /* ---- gestures ---- */
 const screen=$('#screen');
@@ -243,7 +307,7 @@ screen.addEventListener('pointerdown',e=>{
  const a=e.target.closest('.app');
  if(edit){if(a&&!e.target.closest('.del'))drag={id:a.dataset.id,started:false,x:e.clientX,y:e.clientY};return}
  clearTimeout(lp);
- lp=setTimeout(()=>{lp=null;edit=true;justEntered=true;render();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}} ,500);
+ lp=setTimeout(()=>{lp=null;edit=true;justEntered=true;render();try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}},500);
 });
 addEventListener('pointermove',e=>{
  if(lp&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>10){clearTimeout(lp);lp=null}
@@ -257,29 +321,57 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 function end(e){
  if(lp){clearTimeout(lp);lp=null}
  if(!drag)return;
- const d=drag;
- if(d.started){clearTimeout(d.et);ghost.style.display='none';drag=null;normalize(true);save();render()}
- else{drag=null;if(e.type==='pointerup')openApp(d.id)}
+ const d=drag;drag=null;
+ if(d.started){clearTimeout(d.et);clearInterval(d.iv);ghost.style.display='none';normalize(true);save();render()}
+ else if(e.type==='pointerup')openApp(d.id);
 }
 function startDrag(){
  drag.started=true;
- const el=document.querySelector(`.app[data-id="${CSS.escape(drag.id)}"] .ic`);
- ghost.innerHTML=el?el.outerHTML:'';ghost.style.display='block';render();
+ const el=document.querySelector(`#screen .app[data-id="${CSS.escape(drag.id)}"] .ic`);
+ ghost.innerHTML=el?el.outerHTML:'';ghost.style.display='block';
+ drag.iv=setInterval(()=>{if(drag&&drag.started&&!drag.merged&&drag.lx!=null)hover(drag.lx,drag.ly)},120);
+ render();
 }
 function hover(x,y){
+ if(drag.merged)return;
+ drag.lx=x;drag.ly=y;
  edgeCheck(x,y);
  const el=document.elementFromPoint(x,y);if(!el)return;
- const t=el.closest('.app');
- if(t){const id=t.dataset.id;if(id===drag.id)return;const [c,i]=where(id);if(move(drag.id,c,i))render();return}
+ const t=el.closest('#screen .app');
+ document.querySelectorAll('.app.target').forEach(n=>n.classList.remove('target'));
+ if(t&&t.dataset.id!==drag.id){
+  const id=t.dataset.id;
+  if(drag.tgt!==id){drag.tgt=id;drag.tt=Date.now()}
+  const r=t.querySelector('.ic').getBoundingClientRect();
+  const center=Math.abs(x-(r.left+r.width/2))<r.width*.32&&Math.abs(y-(r.top+r.height/2))<r.height*.32;
+  const waited=Date.now()-drag.tt,canMerge=!S.apps[drag.id].folder;
+  if(center&&canMerge){t.classList.add('target');if(waited>550)merge(drag.id,id);return}
+  if(waited>120||!canMerge){const [c,i]=where(id);if(c!==null&&move(drag.id,c,i)){drag.tgt=null;render()}}
+  return;
+ }
+ drag.tgt=null;
  if(el.closest('#dockwrap')){if(where(drag.id)[0]!=='d'&&move(drag.id,'d',S.dock.length))render();return}
  const pg=el.closest('.page');if(!pg)return;
- const pi=+pg.dataset.p,[c,i]=where(drag.id);
+ const pi=+pg.dataset.p,[c]=where(drag.id);
  if(c!==pi){if(move(drag.id,pi,S.pages[pi].length))render();return}
  const last=pg.querySelector('.grid .app:last-child');
  if(last&&last.dataset.id!==drag.id){const r=last.getBoundingClientRect();if(y>r.bottom||(y>r.top&&x>r.right)){if(move(drag.id,pi,S.pages[pi].length))render()}}
 }
+function merge(did,tid){
+ const T=S.apps[tid],D=S.apps[did];if(!T||!D)return;
+ detach(did);
+ if(T.folder)T.items.push(did);
+ else{
+  const [c,i]=where(tid);if(c===null)return;
+  const fid=newId(),grp=PRESETS.find(p=>p[0]===D.group&&D.group===T.group);
+  S.apps[fid]={name:grp?grp[1]:'Folder',folder:true,items:[tid,did],badge:0};
+  arr(c)[i]=fid;
+ }
+ drag.merged=true;ghost.style.display='none';render();
+ try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+}
 function edgeCheck(x,y){
- const W=innerWidth,dt=$('#dockwrap').getBoundingClientRect().top;
+ const W=innerWidth,dt=$('#dockwrap').getBoundingClientRect().top||innerHeight;
  const near=(x<24||x>W-24)&&y<dt;
  if(!near){clearTimeout(drag.et);drag.et=null;return}
  if(drag.et)return;
@@ -291,27 +383,28 @@ function edgeCheck(x,y){
 screen.addEventListener('click',e=>{
  if(justEntered){justEntered=false;return}
  const tb=e.target.closest('[data-top]');
- if(tb){const k=tb.dataset.top;if(k==='add')openAdd();else if(k==='settings')openSettings();else{edit=false;normalize(true);save();render()}return}
+ if(tb){const k=tb.dataset.top;if(k==='add')openAdd();else if(k==='settings')openSettings();else if(k==='scenes')openScenes();else{edit=false;normalize(true);save();render()}return}
  const d=e.target.closest('.del');
  if(d&&edit){removeApp(d.closest('.app').dataset.id);return}
- if(edit&&!e.target.closest('.app')){edit=false;normalize(true);save();render()}
+ const a=e.target.closest('.app');
+ if(!edit&&a&&S.apps[a.dataset.id]&&S.apps[a.dataset.id].folder){openFolder(a.dataset.id);return}
+ if(edit&&!a){edit=false;normalize(true);save();render()}
 });
 
-/* ---- App Store lookup (iTunes Search API, JSONP) ---- */
-let jn=0;
+/* ---- App Store lookup ---- */
+let jn=0,lastErr='';
 function jsonp(url){return new Promise((res,rej)=>{const cb='_hs'+(++jn);const s=document.createElement('script');
  const done=()=>{clearTimeout(t);delete window[cb];s.remove()};
  const t=setTimeout(()=>{done();rej(new Error('timeout'))},12000);
  window[cb]=d=>{done();res(d)};s.onerror=()=>{done();rej(new Error('network'))};
  s.src=url+'&callback='+cb;document.head.appendChild(s)})}
-let lastErr='';
 async function store(term,limit){
  const url=`https://itunes.apple.com/search?entity=software&limit=${limit}&country=${encodeURIComponent(S.country)}&term=${encodeURIComponent(term)}`;
  let d=null;
  try{const r=await fetch(url);if(r.status===403||r.status===429)throw new Error('Apple is rate-limiting — wait a minute and try again');if(!r.ok)throw new Error('App Store error '+r.status);d=await r.json()}
  catch(e1){
   if(/rate-limiting/.test(e1.message)){lastErr=e1.message;throw e1}
-  try{d=await jsonp(url)}catch(e2){lastErr=location.protocol==='file:'||location.protocol==='blob:'?'This page was opened as a file or preview — host it at a web address (e.g. GitHub Pages)':'Can’t reach itunes.apple.com from this browser ('+(e1.message||'blocked')+'). A content blocker, VPN or preview window may be blocking it.';throw new Error(lastErr)}
+  try{d=await jsonp(url)}catch(e2){lastErr=location.protocol==='file:'||location.protocol==='blob:'||location.protocol==='about:'?'This page was opened as a file or preview — open it from its web address (e.g. GitHub Pages)':'Can’t reach itunes.apple.com from this browser ('+(e1.message||'blocked')+'). A content blocker, VPN or preview window may be blocking it.';throw new Error(lastErr)}
  }
  return (d.results||[]).map(r=>({name:r.trackName,icon:(r.artworkUrl512||r.artworkUrl100||'').replace(/\/\d+x\d+bb\./,'/512x512bb.'),dev:r.artistName}));
 }
@@ -349,10 +442,10 @@ function renderTab(){
   b.innerHTML=`<form id="sf" class="row"><input id="sq" type="search" placeholder="Search apps, e.g. Instagram" autocomplete="off" enterkeyhint="search"><button class="btn">Search</button></form><div id="res" class="res"></div>`;
   $('#sf').onsubmit=e=>{e.preventDefault();$('#sq').blur();doSearch($('#sq').value,$('#res'),(a,btn)=>{addApp(a);btn.querySelector('em').textContent='Added';toast('Added '+a.name)})};
  }else if(addTab==='presets'){
-  b.innerHTML=`<label class="chk"><input type="checkbox" id="gp" ${S.groupPage?'checked':''}> Put each group on its own page</label>`+
-   PRESETS.map(([n,items],i)=>`<div class="grp"><div><b>${esc(n)}</b><small>${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
+  b.innerHTML=`<label class="f">Where to put a group<select id="gm">${[['page','On its own page'],['folder','In a folder'],['here','Fill the current page']].map(([v,l])=>`<option value="${v}" ${S.groupMode===v?'selected':''}>${l}</option>`).join('')}</select></label>`+
+   PRESETS.map(([n,,items],i)=>`<div class="grp"><div><b>${esc(n)}</b><small>${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
    `<p class="note">Icons come live from the App Store. Apps already on your screen are skipped.</p>`;
-  $('#gp').onchange=e=>{S.groupPage=e.target.checked;save()};
+  $('#gm').onchange=e=>{S.groupMode=e.target.value;save()};
  }else{
   b.innerHTML=`<label class="f">App name<input id="cn" placeholder="e.g. My Bank"></label>
   <label class="f">Icon image<input id="cf" type="file" accept="image/*"></label>
@@ -362,10 +455,11 @@ function renderTab(){
  }
 }
 async function addGroup(gi,btn){
- const [,items]=PRESETS[gi];
- const have=new Set(Object.values(S.apps).map(a=>norm(a.name)));
- let pg=null;
- if(S.groupPage){const last=S.pages[S.pages.length-1];if(last.length){S.pages.push([])}pg=S.pages.length-1}
+ const [gname,fname,items]=PRESETS[gi];
+ const have=new Set(Object.values(S.apps).filter(a=>!a.folder).map(a=>norm(a.name)));
+ let pg=null,fid=null;
+ if(S.groupMode==='page'){const last=S.pages[S.pages.length-1];if(last.length)S.pages.push([]);pg=S.pages.length-1}
+ if(S.groupMode==='folder'){fid=newId();S.apps[fid]={name:fname,folder:true,items:[],badge:0};placeOnPage(fid,null)}
  btn.disabled=true;let ok=0;const miss=[];
  for(let k=0;k<items.length;k++){
   const [label,term]=items[k].split('|');
@@ -374,31 +468,59 @@ async function addGroup(gi,btn){
   try{
    const rs=await store(term||label,6),n=norm(label);
    const r=rs.find(x=>norm(x.name).startsWith(n))||rs.find(x=>norm(x.name).includes(n))||rs[0];
-   if(r){addApp({name:label,icon:r.icon},pg);have.add(n);ok++}else miss.push(label);
-  }catch(e){if(k===0||/rate-limiting/.test(e.message)){btn.disabled=false;btn.textContent='Add';showErr(e.message);return}miss.push(label)}
+   if(r){addApp({name:label,icon:r.icon,group:gname},pg,fid);have.add(n);ok++}else miss.push(label);
+  }catch(e){if(k===0||/rate-limiting/.test(e.message)){btn.disabled=false;btn.textContent='Add';if(fid&&S.apps[fid]&&!S.apps[fid].items.length)removeApp(fid);showErr(e.message);return}miss.push(label)}
   await sleep(350);
  }
  btn.disabled=false;btn.textContent='Add';
+ if(fid&&S.apps[fid]&&!S.apps[fid].items.length)removeApp(fid);
  if(pg!=null)goPage(Math.min(pg,S.pages.length-1));
+ save();render();
  if(!ok&&miss.length){showErr(lastErr||'No matches came back from the App Store.');return}
- toast(`${ok} app${ok===1?'':'s'} added`+(miss.length?` · couldn’t find: ${miss.join(', ')}`:''));
+ toast(`${ok} app${ok===1?'':'s'} added`+(fid?` to “${fname}”`:'')+(miss.length?` · couldn’t find: ${miss.join(', ')}`:''));
 }
 
 function openApp(id){
- const a=S.apps[id];if(!a)return;cur=id;
- const [c]=where(id);
- const opts=[['d','Dock'],...S.pages.map((_,i)=>[i,'Page '+(i+1)]),['new','New page']];
+ const a=S.apps[id];if(!a)return;
+ if(a.folder){openFolderSheet(id);return}
+ cur=id;
+ const [c]=where(id),inF=folderOf(id);
+ const curV=inF?'f:'+inF:String(c);
+ const folders=Object.keys(S.apps).filter(k=>S.apps[k].folder);
+ const opts=[['d','Dock'],...S.pages.map((_,i)=>[String(i),'Page '+(i+1)]),['new','New page'],...folders.map(k=>['f:'+k,'Folder: '+(S.apps[k].name||'Untitled')]),['nf','New folder']];
  sheet(head('Edit app')+`<div class="aprev" id="apv">${icHTML(a)}</div>
  <label class="f">Name under icon<input id="an" value="${esc(a.name)}"></label>
  <label class="f">Notification badge<input id="ab" type="number" min="0" inputmode="numeric" value="${a.badge||''}" placeholder="None"></label>
- <label class="f">Location<select id="al">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(c)?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="f">Location<select id="al">${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===curV?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
  <div class="btns"><button class="btn gray" data-act="reicon">Find another icon</button><label class="btn gray">Upload icon<input type="file" accept="image/*" id="aup" hidden></label><button class="btn red" data-act="rm">Remove</button></div>
+ <p class="note">Tip: to make a folder quickly, drag an app and hold it over another app until it grows.</p>
  <div id="res" class="res"></div>`);
  $('#an').oninput=e=>{a.name=e.target.value;save();render()};
  $('#ab').oninput=e=>{a.badge=Math.max(0,parseInt(e.target.value)||0);save();render();$('#apv').innerHTML=icHTML(a)};
- $('#al').onchange=e=>{let v=e.target.value;if(v==='new'){S.pages.push([]);v=S.pages.length-1}else if(v!=='d')v=+v;
-  if(!move(id,v,arr(v).length))toast('The dock is full');normalize(true);save();render();openApp(id)};
+ $('#al').onchange=e=>{
+  let v=e.target.value;
+  if(v==='nf'){
+   const fid=newId();S.apps[fid]={name:(PRESETS.find(p=>p[0]===a.group)||[,'Folder'])[1],folder:true,items:[],badge:0};
+   const [c2,i2]=where(id);if(c2!==null)arr(c2)[i2]=fid;else{detach(id);placeOnPage(fid,null)}
+   S.apps[fid].items.push(id);
+  }else if(v.startsWith('f:')){const fid=v.slice(2);detach(id);if(S.apps[fid])S.apps[fid].items.push(id);else placeOnPage(id,null)}
+  else{
+   if(v==='d'&&S.dock.length>=cols()&&where(id)[0]!=='d')toast('The dock is full');
+   else{if(v==='new'){S.pages.push([]);v=S.pages.length-1}else if(v!=='d')v=+v;detach(id);arr(v).push(id)}
+  }
+  normalize(true);save();render();openApp(id);
+ };
  $('#aup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{a.icon=await shrink(f,256,true,'image/png');save();render();$('#apv').innerHTML=icHTML(a)}catch(_){toast('Couldn’t read that image')}};
+}
+function openFolderSheet(fid){
+ const F=S.apps[fid];if(!F||!F.folder){closeSheet();return}cur=fid;
+ sheet(head('Edit folder')+`<div class="aprev" id="apv">${icHTML(F)}</div>
+ <label class="f">Folder name<input id="fn" value="${esc(F.name)}"></label>
+ <h4>Apps in this folder</h4>
+ <div class="res">${F.items.map(id=>{const a=S.apps[id];return a?`<div class="ri">${icHTML(a)}<span><b>${esc(a.name)}</b></span><button class="btn gray sm" data-act="fedit" data-id="${esc(id)}">Edit</button><button class="btn gray sm" data-act="fout" data-id="${esc(id)}">Take out</button></div>`:''}).join('')}</div>
+ <p class="note" style="margin-top:10px">Add more by dragging an app onto this folder, or choose this folder in an app’s Location menu.</p>
+ <div class="btns"><button class="btn gray" data-act="fopen">Show folder open</button><button class="btn red" data-act="fdel">Remove folder (keep apps)</button></div>`);
+ $('#fn').oninput=e=>{F.name=e.target.value;save();render()};
 }
 function shrink(file,max,square,type,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
  im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
@@ -406,16 +528,47 @@ function shrink(file,max,square,type,q){return new Promise((res,rej)=>{const u=U
   c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL(type,q))};
  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
 
+/* ---- scenes ---- */
+function snapshot(){const o=JSON.parse(JSON.stringify(S));delete o.scenes;return o}
+function countApps(o){return Object.values(o.apps||{}).filter(a=>!a.folder).length}
+function openScenes(){
+ sheet(head('Scenes')+`<p class="note" style="margin-top:0">A scene saves everything on screen — apps, folders, wallpaper and style — so you can switch setups between shots.</p>
+ <form id="scf" class="row"><input id="scn" placeholder="Scene name, e.g. Betting shoot" autocomplete="off"><button class="btn">Save</button></form>
+ ${S.scenes.length?S.scenes.map((s,i)=>`<div class="grp"><div><b>${esc(s.name)}</b><small>${countApps(s.data)} apps · saved ${esc(s.at)}</small></div><button class="btn sm" data-act="scload" data-i="${i}">Load</button><button class="btn gray sm" data-act="scdel" data-i="${i}" aria-label="Delete">Delete</button></div>`).join(''):'<p class="note">No saved scenes yet.</p>'}
+ <p class="note">Loading a scene replaces what’s on screen now, so save the current one first if you want to keep it.</p>`);
+ $('#scf').onsubmit=e=>{e.preventDefault();const n=$('#scn').value.trim();if(!n){toast('Give the scene a name');return}
+  const d=new Date(),at=d.toLocaleDateString([], {month:'short',day:'numeric'})+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const i=S.scenes.findIndex(s=>s.name.toLowerCase()===n.toLowerCase()),entry={name:n,at,data:snapshot()};
+  const old=S.scenes.slice();if(i>=0)S.scenes[i]=entry;else S.scenes.push(entry);
+  if(save()){toast((i>=0?'Updated “':'Saved “')+n+'”');openScenes()}else S.scenes=old;
+ };
+}
+
+/* ---- settings ---- */
 function openSettings(){
  const tg=(k,l)=>`<label class="tg"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}></label>`;
+ const rg=(k,l,mn,mx,st)=>`<label class="tg"><span>${l}</span><input type="range" min="${mn}" max="${mx}" step="${st||1}" data-k="${k}" value="${S[k]}"></label>`;
+ const sel=(k,l,o)=>`<label class="tg"><span>${l}</span><select data-k="${k}">${o.map(([v,t])=>`<option value="${v}" ${String(S[k])===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ const col=(k,l)=>`<label class="tg"><span>${l}</span><input type="color" data-k="${k}" value="${esc(S[k])}"></label>`;
  const countries=[['us','United States'],['gb','United Kingdom'],['ca','Canada'],['au','Australia'],['ie','Ireland'],['de','Germany'],['fr','France'],['es','Spain'],['it','Italy'],['br','Brazil'],['mx','Mexico'],['in','India'],['jp','Japan']];
  sheet(head('Settings')+`
  <div class="seg"><button data-act="style" data-v="ios" class="${S.style==='ios'?'on':''}">iPhone style</button><button data-act="style" data-v="android" class="${S.style!=='ios'?'on':''}">Android style</button></div>
- <div class="box">
-  <label class="tg"><span>Icon size</span><input type="range" min="48" max="78" data-k="ic" value="${S.ic}"></label>
-  <label class="tg"><span>Rows per page</span><input type="range" min="3" max="7" data-k="rows" value="${S.rows}"></label>
-  ${tg('labels','App names')}${tg('pill','Search button above dock')}${tg('status','Fake status bar (clock, battery)')}
-  <label class="tg"><span>App Store region</span><select data-k="country">${countries.map(([v,l])=>`<option value="${v}" ${S.country===v?'selected':''}>${l}</option>`).join('')}</select></label>
+ <h4>Layout</h4><div class="box">
+  ${rg('ic','Icon size',44,84)}${rg('rows','Rows per page',3,7)}${rg('gap','Row spacing',.15,.9,.01)}${rg('side','Side margins',4,48)}
+ </div>
+ <h4>Icons</h4><div class="box">
+  ${rg('rad','Corner roundness',0,50,.5)}${tg('shadow','Drop shadow')}
+  ${sel('look','Icon look',[['normal','Normal'],['tint','Tinted'],['gray','Black & white']])}${col('tint','Tint color')}
+ </div>
+ <h4>App names</h4><div class="box">
+  ${tg('labels','Show names')}${rg('lbs','Text size',9,17,.5)}
+  ${sel('lbw','Weight',[['300','Light'],['400','Regular'],['500','Medium'],['600','Semibold'],['700','Bold']])}
+  ${sel('font','Font',[['system','System'],['rounded','Rounded'],['android','Android (Roboto)'],['serif','Serif'],['mono','Monospace']])}
+  ${col('lbc','Text color')}${tg('lbsh','Text shadow')}
+ </div>
+ <h4>Dock and extras</h4><div class="box">
+  ${tg('showDock','Show dock')}${tg('dockbg','Dock background')}${tg('pill','Search button above dock')}${tg('status','Fake status bar (clock, battery)')}
+  ${sel('country','App Store region',countries)}
  </div>
  <h4>Wallpaper</h4>
  <div class="walls">${Object.keys(WALLS).map(k=>`<button data-act="wall" data-v="${k}" class="${!S.wallImg&&S.wall===k?'on':''}" style="background:${WALLS[k]}" aria-label="${k}"></button>`).join('')}</div>
@@ -424,8 +577,8 @@ function openSettings(){
  <div class="btns"><button class="btn gray" data-act="copy">Copy layout</button><button class="btn gray" data-act="import">Load pasted layout</button></div>
  <textarea id="io" placeholder="Paste a copied layout here, then tap Load"></textarea>
  <h4>Start over</h4>
- <button class="btn red" data-act="clear">Remove all apps</button>
- <p class="note" style="margin-top:14px">For full-screen photos: open this page in Safari, tap Share → Add to Home Screen, then open it from that icon. On Android, use Chrome’s menu → Add to Home screen. Your layout is saved on this phone only; use Copy layout to back it up.</p>`);
+ <div class="btns"><button class="btn gray" data-act="resetlook">Reset style settings</button><button class="btn red" data-act="clear">Remove all apps</button></div>
+ <p class="note" style="margin-top:14px">For full-screen photos: open this page in Safari, tap Share → Add to Home Screen, then open it from that icon. On Android, use Chrome’s menu → Add to Home screen. Your layout is saved on this phone only; use Scenes or Copy layout to keep setups.</p>`);
  $('#wup').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{S.wallImg=await shrink(f,1600,false,'image/jpeg',.85);save();render();openSettings()}catch(_){toast('Couldn’t read that image')}};
 }
 sheetEl.addEventListener('input',onSet);sheetEl.addEventListener('change',onSet);
@@ -445,12 +598,25 @@ sheetEl.addEventListener('click',async e=>{
  }
  else if(act==='reicon'){const a=S.apps[cur];if(!a)return;doSearch(a.name,$('#res'),r=>{a.icon=r.icon;save();render();$('#apv').innerHTML=icHTML(a);toast('Icon updated')})}
  else if(act==='rm'){removeApp(cur);closeSheet()}
- else if(act==='style'){S.style=b.dataset.v;save();render();openSettings()}
+ else if(act==='fedit')openApp(b.dataset.id);
+ else if(act==='fout'){
+  const fid=cur,id=b.dataset.id,[c,i]=where(fid);
+  detach(id);
+  if(c!==null)arr(c).splice(i+1,0,id);else placeOnPage(id,null);
+  normalize(true);save();render();
+  if(S.apps[fid])openFolderSheet(fid);else{closeSheet();toast('Folder removed — only one app was left')}
+ }
+ else if(act==='fopen'){const f=cur;closeSheet();openFolder(f)}
+ else if(act==='fdel'){removeApp(cur);closeSheet()}
+ else if(act==='scload'){const s=S.scenes[+b.dataset.i];if(!s)return;const keep=S.scenes;S=Object.assign(def(),JSON.parse(JSON.stringify(s.data)));S.scenes=keep;closeFold();save();render();pagesEl.scrollLeft=0;toast('Loaded “'+s.name+'”');openScenes()}
+ else if(act==='scdel'){if(b.dataset.sure){S.scenes.splice(+b.dataset.i,1);save();openScenes()}else{b.dataset.sure=1;b.textContent='Sure?'}}
+ else if(act==='style'){S.style=b.dataset.v;S.rad=S.style==='ios'?22.5:50;if(S.style!=='ios'&&S.font==='system')S.font='android';if(S.style==='ios'&&S.font==='android')S.font='system';save();render();openSettings()}
  else if(act==='wall'){S.wall=b.dataset.v;S.wallImg='';save();render();openSettings()}
  else if(act==='wallclear'){S.wallImg='';save();render();openSettings()}
- else if(act==='copy'){const t=JSON.stringify(S);const io=$('#io');io.value=t;try{await navigator.clipboard.writeText(t);toast('Layout copied')}catch(_){io.select();toast('Select all and copy the text below')}}
- else if(act==='import'){try{const o=JSON.parse($('#io').value);if(!o||typeof o.apps!=='object'||!Array.isArray(o.pages))throw 0;S=Object.assign(def(),o);save();render();toast('Layout loaded');openSettings()}catch(_){toast('That doesn’t look like a copied layout')}}
- else if(act==='clear'){if(b.dataset.sure){S.apps={};S.pages=[[]];S.dock=[];save();render();toast('All apps removed');openSettings()}else{b.dataset.sure=1;b.textContent='Tap again to remove everything'}}
+ else if(act==='copy'){const o=snapshot(),t=JSON.stringify(o);const io=$('#io');io.value=t;try{await navigator.clipboard.writeText(t);toast('Layout copied')}catch(_){io.select();toast('Select all and copy the text below')}}
+ else if(act==='import'){try{const o=JSON.parse($('#io').value);if(!o||typeof o.apps!=='object'||!Array.isArray(o.pages))throw 0;const keep=S.scenes;S=Object.assign(def(),o);S.scenes=keep;save();render();toast('Layout loaded');openSettings()}catch(_){toast('That doesn’t look like a copied layout')}}
+ else if(act==='resetlook'){const d=def();for(const k of ['ic','rows','gap','side','rad','shadow','look','tint','labels','lbs','lbw','lbc','lbsh','font','pill','status','showDock','dockbg'])S[k]=d[k];if(S.style!=='ios'){S.rad=50;S.font='android'}save();render();openSettings();toast('Style reset')}
+ else if(act==='clear'){if(b.dataset.sure){S.apps={};S.pages=[[]];S.dock=[];closeFold();save();render();toast('All apps removed');openSettings()}else{b.dataset.sure=1;b.textContent='Tap again to remove everything'}}
 });
 
 /* ---- clock ---- */
