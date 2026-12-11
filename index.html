@@ -196,11 +196,21 @@ const PRESETS=[
 ['Work & productivity','Productivity',['Gmail','Google Drive','Google Docs','Google Calendar','Notion','Word|Microsoft Word','Excel|Microsoft Excel','Dropbox','Canva','Acrobat|Adobe Acrobat Reader']],
 ['Games','Games',['Roblox','Minecraft','Candy Crush|Candy Crush Saga','Clash Royale','Pokémon GO|Pokemon GO','Monopoly GO','Subway Surfers','Royal Match','NYT Games']],
 ['News & sports','News',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']],
+['Google — all apps','Google',['Google','Chrome|Google Chrome','Gmail','Google Maps','Google Photos','Google Drive','Google Docs','Google Sheets','Google Slides','Google Calendar','Google Meet','Google Chat','Google Keep','Google Tasks','Google Translate','Google Home','Google One','Google Voice','Google Earth','Google News','Google Classroom','Google Authenticator','Google Fi','Google TV','Google Play Books','Gemini|Google Gemini','YouTube','YouTube Music','YouTube Kids','YouTube Studio','Waze','Fitbit','Snapseed','Google Analytics','Google Ads'],'google/youtube/waze/fitbit'],
+['Microsoft — all apps','Microsoft',['Outlook|Microsoft Outlook','Teams|Microsoft Teams','Word|Microsoft Word','Excel|Microsoft Excel','PowerPoint|Microsoft PowerPoint','OneDrive|Microsoft OneDrive','OneNote|Microsoft OneNote','Microsoft 365|Microsoft 365 Copilot','Copilot|Microsoft Copilot','Edge|Microsoft Edge','Bing|Microsoft Bing','To Do|Microsoft To Do','Authenticator|Microsoft Authenticator','SharePoint|Microsoft SharePoint','Loop|Microsoft Loop','Planner|Microsoft Planner','Power BI|Microsoft Power BI','Clipchamp|Microsoft Clipchamp','Family Safety|Microsoft Family Safety','SwiftKey|Microsoft SwiftKey','MSN|Microsoft Start','Xbox','LinkedIn','GroupMe','Minecraft'],'microsoft/linkedin/mojang/xbox'],
+['Apple built-in apps','Utilities',['Calendar|Apple Calendar','Notes|Apple Notes','Reminders|Apple Reminders','Weather|Apple Weather','Calculator|Apple Calculator','Maps|Apple Maps','Mail|Apple Mail','FaceTime|Apple FaceTime','Find My|Apple Find My','Home|Apple Home','Contacts|Apple Contacts','Voice Memos|Apple Voice Memos','Stocks|Apple Stocks','Translate|Apple Translate','Measure|Apple Measure','Compass|Apple Compass','Shortcuts|Apple Shortcuts','Freeform|Apple Freeform','Journal|Apple Journal','Fitness|Apple Fitness','Books|Apple Books','Podcasts|Apple Podcasts','Music|Apple Music','TV|Apple TV','Files|Apple Files','Watch|Apple Watch','Magnifier|Apple Magnifier','Tips|Apple Tips'],'apple'],
+['Apple — extra apps','Apple',['Pages','Numbers','Keynote','iMovie','GarageBand','Clips|Apple Clips','Apple Store','Apple Support','Apple Sports','Apple Invites','TestFlight','Final Cut Camera','Apple Developer','Apple Configurator','iTunes Remote|Remote'],'apple'],
+['Amazon — all apps','Amazon',['Amazon|Amazon Shopping','Prime Video|Amazon Prime Video','Amazon Music','Alexa|Amazon Alexa','Kindle|Amazon Kindle','Audible','Amazon Photos','Ring|Ring Always Home','Blink|Blink Home Monitor','Twitch','IMDb|IMDb Movies','Goodreads','Zappos','Amazon Luna','Fire TV|Amazon Fire TV','Amazon Flex','Amazon Seller','Whole Foods|Whole Foods Market'],''],
+['Meta — all apps','Meta',['Facebook','Instagram','WhatsApp|WhatsApp Messenger','Messenger|Facebook Messenger','Threads|Threads Instagram','Meta AI','Edits|Edits Instagram','WhatsApp Business','Meta Business Suite','Meta Horizon','Facebook Ads Manager|Meta Ads Manager'],'meta/whatsapp/instagram/facebook'],
+['Adobe — all apps','Adobe',['Acrobat|Adobe Acrobat Reader','Photoshop|Adobe Photoshop','Lightroom|Adobe Lightroom','Adobe Express','Premiere|Adobe Premiere','Firefly|Adobe Firefly','Adobe Scan','Fill & Sign|Adobe Fill Sign','Fresco|Adobe Fresco','Illustrator|Adobe Illustrator','Capture|Adobe Capture','Behance','Adobe Stock|Adobe Stock Contributor'],'adobe/behance'],
+['Disney — all apps','Disney',['Disney+|Disney Plus','Hulu','ESPN','ABC|ABC TV','ABC News','My Disney Experience','Disneyland','National Geographic','Disney Cruise Line','Star Wars|Star Wars app'],''],
+['Yahoo — all apps','Yahoo',['Yahoo Mail','Yahoo|Yahoo News','Yahoo Finance','Yahoo Sports','Yahoo Fantasy','AOL|AOL Mail'],'yahoo/aol'],
+['ByteDance — all apps','Social',['TikTok','CapCut|CapCut Video Editor','Lemon8','TikTok Studio','TikTok Shop|TikTok Shop Seller','Lark|Lark Suite'],'bytedance/tiktok/lemon/capcut/lark'],
+['Uber — all apps','Travel',['Uber','Uber Eats','Uber Driver','Uber Freight'],'uber'],
+['OpenAI & AI tools','AI',['ChatGPT|ChatGPT OpenAI','Sora|Sora OpenAI','Claude|Claude by Anthropic','Perplexity|Perplexity AI','Gemini|Google Gemini','Copilot|Microsoft Copilot','Grok|Grok AI','Midjourney','ElevenLabs|ElevenLabs Reader','Otter|Otter Transcribe'],''],
+['Proton — all apps','Privacy',['Proton Mail','Proton VPN','Proton Drive','Proton Pass','Proton Calendar','Proton Wallet'],'proton'],
 ['Everyday mix','Favorites',['Instagram','WhatsApp|WhatsApp Messenger','Gmail','Google Maps','Spotify|Spotify Music','YouTube','Amazon|Amazon Shopping','Uber','Netflix','Venmo','ChatGPT|ChatGPT OpenAI','TikTok']],
 ['Trending now','Trending',['ChatGPT|ChatGPT OpenAI','Threads|Threads Instagram','TikTok','CapCut|CapCut Video Editor','Temu','Google','Gemini|Google Gemini','SHEIN','Instagram','WhatsApp|WhatsApp Messenger','Telegram|Telegram Messenger','Max|HBO Max']],
-['Google apps','Google',['Google','Chrome|Google Chrome','Gmail','Google Maps','Google Photos','Google Drive','YouTube','Google Meet','Google Translate','Google Home','Google Calendar','Google Wallet']],
-['Microsoft apps','Microsoft',['Outlook|Microsoft Outlook','Teams|Microsoft Teams','Word|Microsoft Word','Excel|Microsoft Excel','PowerPoint|Microsoft PowerPoint','OneDrive|Microsoft OneDrive','OneNote|Microsoft OneNote','Edge|Microsoft Edge','Copilot|Microsoft Copilot','Authenticator|Microsoft Authenticator']],
-['Apple App Store apps','Apple',['Pages','Numbers','Keynote','iMovie','GarageBand','Apple Store','Apple Support','TestFlight','Apple Sports','Apple Invites']],
 ['Photo & video editing','Creativity',['CapCut|CapCut Video Editor','Lightroom|Adobe Lightroom','VSCO','Snapseed','Canva','Picsart','Facetune','InShot|InShot Video Editor','Photoshop|Adobe Photoshop','Remini']],
 ['Creator tools','Creator',['YouTube Studio','TikTok Studio','Edits|Edits Instagram','CapCut|CapCut Video Editor','Linktree','Later|Later Social Media','Buffer|Buffer Social','Patreon','Substack','Meta Business Suite']],
 ['Sports & fantasy','Sports',['ESPN','Yahoo Fantasy','Sleeper|Sleeper Fantasy','NFL','NBA|NBA Official','MLB','NHL','theScore','FOX Sports','CBS Sports','Bleacher Report','FotMob']],
@@ -537,7 +547,7 @@ function renderTab(){
   $('#sf').onsubmit=e=>{e.preventDefault();$('#sq').blur();doSearch($('#sq').value,$('#res'),(a,btn)=>{addApp(a);btn.querySelector('em').textContent='Added';toast('Added '+a.name)})};
  }else if(addTab==='presets'){
   b.innerHTML=`<input id="gq" type="search" placeholder="Filter groups or apps, e.g. betting" autocomplete="off" style="margin-bottom:10px"><label class="f">Where to put a group<select id="gm">${[['page','On its own page'],['folder','In a folder'],['here','Fill the current page']].map(([v,l])=>`<option value="${v}" ${S.groupMode===v?'selected':''}>${l}</option>`).join('')}</select></label>`+
-   PRESETS.map(([n,,items],i)=>`<div class="grp" data-s="${esc((n+' '+items.join(' ')).toLowerCase())}"><div><b>${esc(n)}</b><small>${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
+   PRESETS.map(([n,,items],i)=>`<div class="grp" data-s="${esc((n+' '+items.join(' ')).toLowerCase())}"><div><b>${esc(n)}</b><small>${items.length} apps: ${esc(items.map(x=>x.split('|')[0]).join(', '))}</small></div><button class="btn" data-act="group" data-g="${i}">Add</button></div>`).join('')+
    `<p class="note">Icons come live from the App Store. Apps already on your screen are skipped.</p>`;
   $('#gm').onchange=e=>{S.groupMode=e.target.value;save()};
   $('#gq').oninput=e=>{const q=e.target.value.trim().toLowerCase();b.querySelectorAll('.grp').forEach(g=>g.style.display=!q||g.dataset.s.includes(q)?'':'none')};
@@ -557,15 +567,19 @@ async function addGroup(gi,btn){
  if(S.groupMode==='folder'){fid=newId();S.apps[fid]={name:fname,folder:true,items:[],badge:0};placeOnPage(fid,null)}
  btn.disabled=true;let ok=0;const miss=[];
  for(let k=0;k<items.length;k++){
-  const [label,term]=items[k].split('|');
+  const [label,term,dv]=items[k].split('|');
+  const hints=(dv||PRESETS[gi][3]||'').toLowerCase().split('/').filter(Boolean);
   btn.textContent=`${k+1}/${items.length}`;
   if(have.has(norm(label)))continue;
   try{
-   const rs=await store(term||label,6),n=norm(label);
-   const r=rs.find(x=>norm(x.name).startsWith(n))||rs.find(x=>norm(x.name).includes(n))||rs[0];
+   let rs;
+   for(let tries=0;;tries++){try{rs=await store(term||label,10);break}catch(er){if(/rate-limiting/.test(er.message)&&tries<3){for(let w=20;w>0;w--){btn.textContent='Wait '+w+'s';await sleep(1000)}btn.textContent=`${k+1}/${items.length}`}else throw er}}
+   const n=norm(label);
+   let pool=rs;if(hints.length){const h=rs.filter(x=>hints.some(k=>String(x.dev||'').toLowerCase().includes(k)));if(h.length)pool=h}
+   const r=pool.find(x=>norm(x.name)===n)||pool.find(x=>norm(x.name).startsWith(n))||pool.find(x=>norm(x.name).includes(n))||pool[0];
    if(r){addApp({name:label,icon:r.icon,group:gname},pg,fid);have.add(n);ok++}else miss.push(label);
   }catch(e){if(k===0||/rate-limiting/.test(e.message)){btn.disabled=false;btn.textContent='Add';if(fid&&S.apps[fid]&&!S.apps[fid].items.length)removeApp(fid);showErr(e.message);return}miss.push(label)}
-  await sleep(350);
+  await sleep(items.length>14?900:400);
  }
  btn.disabled=false;btn.textContent='Add';
  if(fid&&S.apps[fid]&&!S.apps[fid].items.length)removeApp(fid);
