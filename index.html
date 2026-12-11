@@ -15,7 +15,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,"Helvetica Neue",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-#screen{position:fixed;inset:0;display:flex;flex-direction:column;background:#000;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+#screen{position:fixed;inset:0;touch-action:pan-x;display:flex;flex-direction:column;background:#000;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
 #status{display:flex;justify-content:space-between;align-items:center;padding:4px 30px 6px;color:#fff;font-weight:600;font-size:16px;letter-spacing:-.2px}
 #status[hidden]{display:none}
 #status svg{height:12px;fill:#fff;margin-left:6px}
@@ -190,7 +190,7 @@ const PRESETS=[
 ['News & sports','News',['CNN|CNN Breaking News','Fox News','NYTimes|The New York Times','BBC News','ESPN','Bleacher Report','theScore','Yahoo Sports','The Athletic']]
 ];
 
-function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,cols:4,dockN:4,free:false,guides:true,top:0,valign:'start',gap:.4,side:20,rad:22.5,shadow:false,look:'normal',tint:'#ffb340',
+function def(){return{apps:{},pages:[[]],dock:[],style:'ios',ic:60,rows:6,cols:4,dockN:4,free:false,guides:true,pinch:true,top:0,valign:'start',gap:.4,side:20,rad:22.5,shadow:false,look:'normal',tint:'#ffb340',
  labels:true,lbs:12,lbw:'400',lbc:'#ffffff',lbsh:true,font:'system',pill:true,status:false,showDock:true,dockbg:true,
  wall:'dusk',wallImg:'',country:'us',groupMode:'page',scenes:[]}}
 let S;
@@ -406,6 +406,19 @@ screen.addEventListener('click',e=>{
  if(edit&&!a){edit=false;normalize(true);save();render()}
 });
 
+/* ---- pinch / ctrl+scroll to resize icons ---- */
+let pinch=null;
+const setIc=v=>{S.ic=Math.round(Math.min(96,Math.max(36,v)));document.documentElement.style.setProperty('--ic',S.ic+'px');toast('Icon size '+S.ic)};
+function cancelDrag(){clearTimeout(lp);lp=null;if(drag){if(drag.started){clearInterval(drag.iv);clearTimeout(drag.et);ghost.style.display='none'}drag=null;render()}}
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+screen.addEventListener('touchstart',e=>{if(e.touches.length===2&&S.pinch){pinch={d:dist(e.touches)||1,ic:S.ic};cancelDrag()}},{passive:true});
+screen.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();if(pinch&&e.touches.length>1)setIc(pinch.ic*dist(e.touches)/pinch.d)},{passive:false});
+screen.addEventListener('touchend',e=>{if(pinch&&e.touches.length<2){pinch=null;save();render()}});
+screen.addEventListener('touchcancel',()=>{if(pinch){pinch=null;save();render()}});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+screen.addEventListener('wheel',e=>{if(!e.ctrlKey||!S.pinch)return;e.preventDefault();setIc(S.ic*(1-e.deltaY*.01));clearTimeout(pinch_t);pinch_t=setTimeout(()=>{save();render()},250)},{passive:false});
+let pinch_t=null;
+
 /* ---- full screen ---- */
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 function fsHelp(){toast(isStandalone()?'Already full screen — opened from the home screen icon.':'This browser can’t go full screen from a button (iPhone Safari can’t). Tap Share → Add to Home Screen, then open it from that icon.')}
@@ -588,7 +601,7 @@ function openSettings(){
   ${sel('valign','Icons sit at',[['start','Top'],['center','Middle'],['end','Bottom'],['space-between','Spread out']])}
  </div>
  <h4>Spacing and size</h4><div class="box">
-  ${rg('ic','Icon size',36,96)}${rg('gap','Row spacing',.05,1.2,.01)}${rg('side','Side margins',0,60)}${rg('top','Top margin',0,160)}
+  ${tg('pinch','Pinch to resize icons')}${rg('ic','Icon size',36,96)}${rg('gap','Row spacing',.05,1.2,.01)}${rg('side','Side margins',0,60)}${rg('top','Top margin',0,160)}
  </div>
  <h4>Icons</h4><div class="box">
   ${rg('rad','Corner roundness',0,50,.5)}${tg('shadow','Drop shadow')}
